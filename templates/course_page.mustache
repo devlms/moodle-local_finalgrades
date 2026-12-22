@@ -76,28 +76,28 @@
             </div>
         </div>
         {{/hasselectable}}
-        <table role="table" class="table generaltable local-finalgrades-table">
-            <thead role="rowgroup">
-                <tr role="row">
-                    <th scope="col" role="columnheader" class="local-finalgrades-check">
+        <table class="table generaltable local-finalgrades-table">
+            <thead>
+                <tr>
+                    <th scope="col" class="local-finalgrades-check">
                         {{#hasselectable}}
                         <input type="checkbox" id="local-finalgrades-all" data-local-finalgrades="all">
                         <label for="local-finalgrades-all" class="local-finalgrades-sr">{{#str}}selectall, local_finalgrades{{/str}}</label>
                         {{/hasselectable}}
                     </th>
-                    <th scope="col" role="columnheader">{{#str}}student, local_finalgrades{{/str}}</th>
-                    <th scope="col" role="columnheader">{{#str}}idnumber, local_finalgrades{{/str}}</th>
-                    <th scope="col" role="columnheader" class="local-finalgrades-end">{{#str}}coursetotal, local_finalgrades{{/str}}</th>
-                    {{#showpercentage}}<th scope="col" role="columnheader" class="local-finalgrades-end">{{#str}}percentage, local_finalgrades{{/str}}</th>{{/showpercentage}}
-                    <th scope="col" role="columnheader" class="local-finalgrades-end">{{#str}}letter, local_finalgrades{{/str}}</th>
-                    <th scope="col" role="columnheader">{{#str}}status, local_finalgrades{{/str}}</th>
-                    <th scope="col" role="columnheader"><span class="local-finalgrades-sr">{{#str}}actions, local_finalgrades{{/str}}</span></th>
+                    <th scope="col">{{#str}}student, local_finalgrades{{/str}}</th>
+                    <th scope="col">{{#str}}idnumber, local_finalgrades{{/str}}</th>
+                    <th scope="col" class="local-finalgrades-end">{{#str}}coursetotal, local_finalgrades{{/str}}</th>
+                    {{#showpercentage}}<th scope="col" class="local-finalgrades-end">{{#str}}percentage, local_finalgrades{{/str}}</th>{{/showpercentage}}
+                    <th scope="col" class="local-finalgrades-end">{{#str}}letter, local_finalgrades{{/str}}</th>
+                    <th scope="col">{{#str}}status, local_finalgrades{{/str}}</th>
+                    <th scope="col"><span class="local-finalgrades-sr">{{#str}}actions, local_finalgrades{{/str}}</span></th>
                 </tr>
             </thead>
-            <tbody role="rowgroup">
+            <tbody>
                 {{#rows}}
-                <tr role="row" data-userid="{{userid}}" data-status="{{status}}" class="is-{{status}}">
-                    <td role="cell" class="local-finalgrades-check">
+                <tr data-userid="{{userid}}" data-status="{{status}}" class="is-{{status}}">
+                    <td class="local-finalgrades-check">
                         {{#cansubmit}}
                         <input type="checkbox" name="userids[]" value="{{userid}}" id="local-finalgrades-u{{userid}}"
                                data-local-finalgrades="pick">
@@ -109,23 +109,23 @@
                         <label for="local-finalgrades-u{{userid}}" class="local-finalgrades-sr">{{name}}</label>
                         {{/canapprove}}
                     </td>
-                    <th scope="row" role="rowheader" class="local-finalgrades-student">
+                    <th scope="row" class="local-finalgrades-student">
                         {{#picture}}<span aria-hidden="true">{{{picture}}}</span>{{/picture}}
                         <span>{{name}}</span>
                     </th>
-                    <td role="cell" data-label="{{#str}}idnumber, local_finalgrades{{/str}}" class="local-finalgrades-idnumber"><div>
+                    <td data-label="{{#str}}idnumber, local_finalgrades{{/str}}" class="local-finalgrades-idnumber"><div>
                         {{idnumber}}
                         {{#noidnumber}}<span class="local-finalgrades-warn">{{#pix}}i/warning, core{{/pix}}{{#str}}noidnumber, local_finalgrades{{/str}}</span>{{/noidnumber}}
                     </div></td>
-                    <td role="cell" data-label="{{#str}}coursetotal, local_finalgrades{{/str}}" class="local-finalgrades-end local-finalgrades-num local-finalgrades-total">{{total}}</td>
-                    {{#showpercentage}}<td role="cell" data-label="{{#str}}percentage, local_finalgrades{{/str}}" class="local-finalgrades-end local-finalgrades-num">{{percentage}}</td>{{/showpercentage}}
-                    <td role="cell" data-label="{{#str}}letter, local_finalgrades{{/str}}" class="local-finalgrades-end local-finalgrades-letter">{{letter}}</td>
-                    <td role="cell" data-label="{{#str}}status, local_finalgrades{{/str}}"><div>
+                    <td data-label="{{#str}}coursetotal, local_finalgrades{{/str}}" class="local-finalgrades-end local-finalgrades-num local-finalgrades-total">{{total}}</td>
+                    {{#showpercentage}}<td data-label="{{#str}}percentage, local_finalgrades{{/str}}" class="local-finalgrades-end local-finalgrades-num">{{percentage}}</td>{{/showpercentage}}
+                    <td data-label="{{#str}}letter, local_finalgrades{{/str}}" class="local-finalgrades-end local-finalgrades-letter">{{letter}}</td>
+                    <td data-label="{{#str}}status, local_finalgrades{{/str}}"><div>
                         <span class="{{badge}}">{{statuslabel}}</span>
                         {{#ungradedlabel}}<span class="local-finalgrades-warn local-finalgrades-note">{{#pix}}i/warning, core{{/pix}}{{ungradedlabel}}</span>{{/ungradedlabel}}
                         {{#reasonlabel}}<span class="local-finalgrades-reason">{{reasonlabel}}</span>{{/reasonlabel}}
                     </div></td>
-                    <td role="cell" class="local-finalgrades-end local-finalgrades-actions">
+                    <td class="local-finalgrades-end local-finalgrades-actions">
                         {{#canreturn}}<a href="{{returnurl}}" class="btn btn-sm btn-outline-secondary">{{#str}}return, local_finalgrades{{/str}}<span class="local-finalgrades-sr"> {{name}}</span></a>{{/canreturn}}
                         {{#canwithdraw}}<a href="{{withdrawurl}}" class="btn btn-sm btn-outline-secondary">{{#str}}withdraw, local_finalgrades{{/str}}<span class="local-finalgrades-sr"> {{name}}</span></a>{{/canwithdraw}}
                     </td>

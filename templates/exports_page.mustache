@@ -51,24 +51,24 @@
     </form>
     {{#haspending}}
     <h3 class="h5">{{#str}}waiting, local_finalgrades{{/str}}</h3>
-    <table role="table" class="table generaltable local-finalgrades-table">
-        <thead role="rowgroup">
-            <tr role="row">
-                <th scope="col" role="columnheader">{{#str}}course{{/str}}</th>
-                <th scope="col" role="columnheader">{{#str}}idnumber, local_finalgrades{{/str}}</th>
-                <th scope="col" role="columnheader" class="local-finalgrades-end">{{#str}}action:new, local_finalgrades{{/str}}</th>
-                <th scope="col" role="columnheader" class="local-finalgrades-end">{{#str}}action:change, local_finalgrades{{/str}}</th>
-                <th scope="col" role="columnheader" class="local-finalgrades-end">{{#str}}action:withdrawn, local_finalgrades{{/str}}</th>
+    <table class="table generaltable local-finalgrades-table">
+        <thead>
+            <tr>
+                <th scope="col">{{#str}}course{{/str}}</th>
+                <th scope="col">{{#str}}idnumber, local_finalgrades{{/str}}</th>
+                <th scope="col" class="local-finalgrades-end">{{#str}}action:new, local_finalgrades{{/str}}</th>
+                <th scope="col" class="local-finalgrades-end">{{#str}}action:change, local_finalgrades{{/str}}</th>
+                <th scope="col" class="local-finalgrades-end">{{#str}}action:withdrawn, local_finalgrades{{/str}}</th>
             </tr>
         </thead>
-        <tbody role="rowgroup">
+        <tbody>
             {{#pending}}
-            <tr role="row">
-                <th scope="row" role="rowheader"><a href="{{url}}">{{course}}</a></th>
-                <td role="cell" data-label="{{#str}}idnumber, local_finalgrades{{/str}}" class="local-finalgrades-idnumber">{{idnumber}}</td>
-                <td role="cell" data-label="{{#str}}action:new, local_finalgrades{{/str}}" class="local-finalgrades-end local-finalgrades-num">{{new}}</td>
-                <td role="cell" data-label="{{#str}}action:change, local_finalgrades{{/str}}" class="local-finalgrades-end local-finalgrades-num">{{change}}</td>
-                <td role="cell" data-label="{{#str}}action:withdrawn, local_finalgrades{{/str}}" class="local-finalgrades-end local-finalgrades-num">{{withdrawn}}</td>
+            <tr>
+                <th scope="row"><a href="{{url}}">{{course}}</a></th>
+                <td data-label="{{#str}}idnumber, local_finalgrades{{/str}}" class="local-finalgrades-idnumber">{{idnumber}}</td>
+                <td data-label="{{#str}}action:new, local_finalgrades{{/str}}" class="local-finalgrades-end local-finalgrades-num">{{new}}</td>
+                <td data-label="{{#str}}action:change, local_finalgrades{{/str}}" class="local-finalgrades-end local-finalgrades-num">{{change}}</td>
+                <td data-label="{{#str}}action:withdrawn, local_finalgrades{{/str}}" class="local-finalgrades-end local-finalgrades-num">{{withdrawn}}</td>
             </tr>
             {{/pending}}
         </tbody>
@@ -76,22 +76,22 @@
     {{/haspending}}
     <h3 class="h5">{{#str}}pastexports, local_finalgrades{{/str}}</h3>
     {{#hasexports}}
-    <table role="table" class="table generaltable local-finalgrades-table">
-        <thead role="rowgroup">
-            <tr role="row">
-                <th scope="col" role="columnheader">{{#str}}file, local_finalgrades{{/str}}</th>
-                <th scope="col" role="columnheader" class="local-finalgrades-end">{{#str}}rows, local_finalgrades{{/str}}</th>
-                <th scope="col" role="columnheader">{{#str}}made, local_finalgrades{{/str}}</th>
-                <th scope="col" role="columnheader">{{#str}}madeby, local_finalgrades{{/str}}</th>
+    <table class="table generaltable local-finalgrades-table">
+        <thead>
+            <tr>
+                <th scope="col">{{#str}}file, local_finalgrades{{/str}}</th>
+                <th scope="col" class="local-finalgrades-end">{{#str}}rows, local_finalgrades{{/str}}</th>
+                <th scope="col">{{#str}}made, local_finalgrades{{/str}}</th>
+                <th scope="col">{{#str}}madeby, local_finalgrades{{/str}}</th>
             </tr>
         </thead>
-        <tbody role="rowgroup">
+        <tbody>
             {{#exports}}
-            <tr role="row">
-                <th scope="row" role="rowheader"><a href="{{url}}">{{#pix}}f/spreadsheet, core{{/pix}}{{filename}}</a></th>
-                <td role="cell" data-label="{{#str}}rows, local_finalgrades{{/str}}" class="local-finalgrades-end local-finalgrades-num">{{rowcount}}</td>
-                <td role="cell" data-label="{{#str}}made, local_finalgrades{{/str}}">{{time}}</td>
-                <td role="cell" data-label="{{#str}}madeby, local_finalgrades{{/str}}">{{by}}</td>
+            <tr>
+                <th scope="row"><a href="{{url}}">{{#pix}}f/spreadsheet, core{{/pix}}{{filename}}</a></th>
+                <td data-label="{{#str}}rows, local_finalgrades{{/str}}" class="local-finalgrades-end local-finalgrades-num">{{rowcount}}</td>
+                <td data-label="{{#str}}made, local_finalgrades{{/str}}">{{time}}</td>
+                <td data-label="{{#str}}madeby, local_finalgrades{{/str}}">{{by}}</td>
             </tr>
             {{/exports}}
         </tbody>
