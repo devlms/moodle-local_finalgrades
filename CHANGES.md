@@ -4,6 +4,7 @@
 
 - On a phone, each table row reads as a card, so no column or button is cut off. Screen readers still get a table. Select all stays on screen.
 - Colours follow the site theme on Moodle 5.x.
+- The pages follow a dark theme: greys, highlights and warnings use the theme's colours.
 
 ## 1.1.0 (2026-11-08)
 
