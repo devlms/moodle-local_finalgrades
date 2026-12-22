@@ -78,7 +78,7 @@
 }
 
 .local-finalgrades-stage.is-active {
-    outline: 2px solid #0f6cbf;
+    outline: 2px solid var(--bs-primary, #0f6cbf);
     outline-offset: 2px;
 }
 
@@ -109,8 +109,8 @@
     gap: .5rem 1.5rem;
     margin: .75rem 0 1.25rem;
     padding: .75rem 0;
-    border-top: 1px solid #dee2e6;
-    border-bottom: 1px solid #dee2e6;
+    border-top: 1px solid var(--bs-border-color, #dee2e6);
+    border-bottom: 1px solid var(--bs-border-color, #dee2e6);
 }
 
 .local-finalgrades-bar p {
@@ -138,7 +138,7 @@
     width: 1.5rem;
     height: 1.5rem;
     margin: 0;
-    accent-color: #0f6cbf;
+    accent-color: var(--bs-primary, #0f6cbf);
     cursor: pointer;
 }
 
@@ -173,7 +173,7 @@
 
 .local-finalgrades-table tr.is-missing td,
 .local-finalgrades-table tr.is-missing th {
-    color: #5b6269;
+    color: var(--bs-secondary-color, #5b6269);
 }
 
 .local-finalgrades-table tr.is-returned > * {
@@ -261,7 +261,7 @@
     max-width: 32rem;
     margin-bottom: 1.5rem;
     padding: .75rem 1rem;
-    border: 1px solid #dee2e6;
+    border: 1px solid var(--bs-border-color, #dee2e6);
     border-radius: .5rem;
     background: #f8f9fa;
 }
@@ -274,4 +274,114 @@
 .local-finalgrades-summary dd {
     margin: 0;
     font-weight: 600;
+}
+
+@media (min-width: 768px) {
+    .local-finalgrades-table th.local-finalgrades-end,
+    .local-finalgrades-table td.local-finalgrades-end {
+        text-align: right;
+    }
+}
+
+/* Phones: every row reads as a card, so no column or button is cut off. */
+@media (max-width: 767.98px) {
+    .local-finalgrades-table,
+    .local-finalgrades-table tbody,
+    .local-finalgrades-table tr,
+    .local-finalgrades-table tbody th,
+    .local-finalgrades-table tbody td {
+        display: block;
+        width: 100%;
+    }
+
+    .local-finalgrades-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+    }
+
+    .local-finalgrades-table tbody tr {
+        padding: .75rem .5rem;
+        border-bottom: 1px solid var(--bs-border-color, #dee2e6);
+    }
+
+    .local-finalgrades-table tbody th,
+    .local-finalgrades-table tbody td {
+        padding: .2rem 0;
+        border: 0;
+        background: none;
+        text-align: start;
+        white-space: normal;
+    }
+
+    .local-finalgrades-table tbody td[data-label] {
+        display: grid;
+        grid-template-columns: 8.5rem minmax(0, 1fr);
+        gap: .75rem;
+        align-items: baseline;
+        justify-items: start;
+    }
+
+    .local-finalgrades-table tbody td[data-label]::before {
+        content: attr(data-label);
+        color: var(--bs-secondary-color, #5b6269);
+        font-size: .875rem;
+        font-weight: 400;
+    }
+
+    .local-finalgrades-table tbody td:empty {
+        display: none;
+    }
+
+    .local-finalgrades-table thead:has([data-local-finalgrades="all"]) {
+        position: static;
+        display: block;
+        width: auto;
+        height: auto;
+        clip: auto;
+    }
+
+    .local-finalgrades-table thead tr {
+        display: block;
+    }
+
+    .local-finalgrades-table thead th:not(.local-finalgrades-check) {
+        display: none;
+    }
+
+    .local-finalgrades-table thead .local-finalgrades-check {
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+        width: 100%;
+        padding: .5rem;
+    }
+
+    .local-finalgrades-table thead .local-finalgrades-sr {
+        position: static;
+        width: auto;
+        height: auto;
+        margin: 0;
+        clip: auto;
+        font-weight: 400;
+    }
+
+    /* The tick box sits beside the name; "select all" stays above the cards. */
+    .local-finalgrades-table tbody tr {
+        position: relative;
+    }
+
+    .local-finalgrades-table tbody .local-finalgrades-check {
+        position: absolute;
+        top: .75rem;
+        right: .5rem;
+        width: auto;
+    }
+
+    [dir="rtl"] .local-finalgrades-table tbody .local-finalgrades-check {
+        right: auto;
+        left: .5rem;
+    }
 }
